@@ -2,8 +2,8 @@ package com.example.swordanim;
 
 import dev.kosmx.playerAnim.api.layered.AnimationStack;
 import dev.kosmx.playerAnim.api.layered.ModifierLayer;
-import dev.kosmx.playerAnim.api.layered.PlayerAnimationAccess;
-import dev.kosmx.playerAnim.core.data.PlayerAnimationRegistry;
+import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
+import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import io.netty.buffer.Unpooled;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.ModInitializer;
@@ -44,12 +44,10 @@ public class SwordAnimMod implements ModInitializer {
                 ServerPlayNetworking.send(serverPlayer, COMBO_CHANNEL, buf);
             }
 
-            // 永远 PASS：原版伤害、冷却、击退全部照常
             return ActionResult.PASS;
         });
     }
 
-    // ===================== 连击计数 =====================
     public static final class ComboTracker {
         private static final Map<UUID, ComboState> STATES = new ConcurrentHashMap<>();
         private static final long RESET_MS = 1200L;
@@ -74,7 +72,6 @@ public class SwordAnimMod implements ModInitializer {
         }
     }
 
-    // ===================== 客户端动画接收 =====================
     public static final class ClientInit implements ClientModInitializer {
         @Override
         public void onInitializeClient() {
@@ -102,3 +99,5 @@ public class SwordAnimMod implements ModInitializer {
         }
     }
 }
+    
+
