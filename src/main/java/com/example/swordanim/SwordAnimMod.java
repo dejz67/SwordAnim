@@ -2,7 +2,6 @@ package com.example.swordanim;
 
 import dev.kosmx.playerAnim.api.layered.AnimationStack;
 import dev.kosmx.playerAnim.api.layered.ModifierLayer;
-import dev.kosmx.playerAnim.core.data.IAnimation;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import io.netty.buffer.Unpooled;
@@ -90,15 +89,16 @@ public class SwordAnimMod implements ModInitializer {
                     };
 
                     Identifier id = new Identifier(MOD_ID, animName);
-                    IAnimation animation = PlayerAnimationRegistry.getAnimation(id);
-                    if (animation == null) return;
-
+                    
                     AnimationStack stack = PlayerAnimationAccess.getPlayerAnimLayer(player);
                     
-                    // 终极防报错写法：
-                    ModifierLayer<IAnimation> layer = new ModifierLayer<>();
-                    layer.setAnimation(animation);
-                    stack.addAnimLayer(layer);
+                    // 终极防报错：不用泛型，直接用原始类型塞进去
+                    @SuppressWarnings({"unchecked", "rawtypes"})
+                    ModifierLayer layer = new ModifierLayer(PlayerAnimationRegistry.getAnimation(id));
+                    
+                    if (layer != null) {
+                        stack.addAnimLayer(layer);
+                    }
                 });
             });
         }
