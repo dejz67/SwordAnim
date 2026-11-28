@@ -2,6 +2,7 @@ package com.example.swordanim;
 
 import dev.kosmx.playerAnim.api.layered.AnimationStack;
 import dev.kosmx.playerAnim.api.layered.ModifierLayer;
+import dev.kosmx.playerAnim.core.data.IAnimation;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationAccess;
 import dev.kosmx.playerAnim.minecraftApi.PlayerAnimationRegistry;
 import io.netty.buffer.Unpooled;
@@ -89,11 +90,15 @@ public class SwordAnimMod implements ModInitializer {
                     };
 
                     Identifier id = new Identifier(MOD_ID, animName);
-                    var animation = PlayerAnimationRegistry.getAnimation(id);
+                    IAnimation animation = PlayerAnimationRegistry.getAnimation(id);
                     if (animation == null) return;
 
                     AnimationStack stack = PlayerAnimationAccess.getPlayerAnimLayer(player);
-                    stack.addAnimLayer(new ModifierLayer<>(animation));
+                    
+                    // 终极防报错写法：
+                    ModifierLayer<IAnimation> layer = new ModifierLayer<>();
+                    layer.setAnimation(animation);
+                    stack.addAnimLayer(layer);
                 });
             });
         }
